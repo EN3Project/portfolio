@@ -1,6 +1,6 @@
 # Engineering Portfolio（Cloud / SRE）
 
-クラウドエンジニア・SRE を志望しています。  
+将来的には SRE・クラウドエンジニアを目指しています。  
 このリポジトリでは、非公開で開発・運用している個人プロジェクトについて、**コードではなく「アーキテクチャ・設計の考え方・運用の仕組み・実測データ・判断の理由」**をまとめています。
 
 > **Note**: 公開前のプロダクトおよび非公開リポジトリの保護、ならびにセキュリティ上の観点から、ソースコードや実環境固有の識別子・設定値は掲載していません。各ページに記載している数値・構成は、実リポジトリの設計書・実測レポート・運用手順書から安全な範囲を抜粋・抽象化したものです。
@@ -27,3 +27,12 @@
 | **iac-e2e-cli** | 2026/12〜 | **IaC 思想の宣言的・冪等 E2E テスト CLI**<br>Gherkin→IR コンパイルによるテスト弱化の機械検出、`plan/apply/destroy`、Cloud Run 使い捨て dev＋WIF、K8s/Terraform パターン応用 | TypeScript, Vitest, Playwright, Gherkin, OpenAPI, Cloud Run, WIF, GitHub Actions | [詳細を見る](./projects/iac-e2e-cli.md) |
 | **ミーティングコパイロット** | 2026/12〜<br>（開発中・デモあり） | **要件定義・Fail-Closed 境界・実測と障害注入**<br>32件の敵対的レビュー反映、不変スナップショット＋ネイティブ承認、8GB Mac 実測ベンチマーク、6種障害注入＋`kill -9` 90回復旧検証 | Tauri v2, Rust, React, Whisper (Metal), SQLite (WAL), cargo-deny | [詳細を見る](./projects/meeting-copilot.md) |
 | **思考ボード** | 2026/10〜 | **人×CLI エージェント協調・ローカル運用設計**<br>画面/MCP 共通コア＋Zod 検証、256bit 鍵ハッシュによる期限付きロック、`VACUUM INTO` 稼働中バックアップと整合性検査 | TypeScript, React, Express, SQLite (WAL / FTS5), MCP, Zod | [詳細を見る](./projects/thinking-board.md) |
+
+---
+
+## 学習方針・今後の計画（トップダウン方式）
+
+個人開発でクラウド運用や検証の仕組みに手を動かしながら、体系的な基礎知識を**トップダウン方式（クラウド → ネットワーク・OS）**で固めています。
+
+1. **現在**: AWS Solutions Architect - Associate（AWS SAA）取得に向けて学習中
+2. **今後**: CCNA・LPIC 等へ進み、ネットワーク・Linux / OS の下位層まで知識を深掘り予定
