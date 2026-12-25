@@ -48,13 +48,21 @@ AI に実装や調査を手伝ってもらいつつ、「気をつけて使う�
 
 ## プロジェクト一覧
 
-気になるプロジェクトをクリックすると、概要・構成図・設計判断を読めます（各ページ末尾から `deep-dive/` の技術詳細・実測データへ進めます）。
+時間がない場合は、**★マークの 3 プロジェクト**（品質ゲート → 本番運用 → 緊急止血の一連の構成）からご覧いただくと全体像がつかみやすいです。  
+各ページ末尾から `deep-dive/` の技術詳細・実測データへ進めます。
+
+### 主軸プロジェクト（本番運用・品質ゲート・止血基盤）
 
 | プロジェクト | 期間 | 一言でいうと | 主な技術 | 詳細 |
 |---|---|---|---|---|
-| **Moodlay** | 2026/11〜<br>（12/31公開予定） | OneFlow リリース運用とコスト暴走・緊急停止まで備えた配信者向け Web アプリの運用基盤 | TypeScript, Cloud Run, Terraform, Vertex AI, OneFlow, WIF | [読む](./projects/moodlay.md) |
-| **sre-agent-pack** | 2026/12〜<br>（段階開発中） | 押し間違いや偽通知でも誤動作しない、Discord 1タップ承認の緊急止血基盤 | TypeScript, Hono, Cloudflare Workers, Durable Objects, WIF | [読む](./projects/sre-agent-pack.md) |
-| **iac-e2e-cli** | 2026/12〜 | テスト環境の準備から後片付けまでを冪等にこなし、テストの弱化も防ぐ E2E CLI | TypeScript, Vitest, Playwright, Gherkin, Cloud Run, WIF | [読む](./projects/iac-e2e-cli.md) |
+| **★ Moodlay** | 2026/11〜<br>（12/31公開予定） | OneFlow リリース運用とコスト暴走・緊急停止まで備えた配信者向け Web アプリの運用基盤 | TypeScript, Cloud Run, Terraform, Vertex AI, OneFlow, WIF | [読む](./projects/moodlay.md) |
+| **★ sre-agent-pack** | 2026/12〜<br>（段階開発中） | 押し間違いや偽通知でも誤動作しない、Discord 1タップ承認の緊急止血基盤 | TypeScript, Hono, Cloudflare Workers, Durable Objects, WIF | [読む](./projects/sre-agent-pack.md) |
+| **★ iac-e2e-cli** | 2026/12〜 | テスト環境の準備から後片付けまでを冪等にこなし、テストの弱化も防ぐ E2E CLI | TypeScript, Vitest, Playwright, Gherkin, Cloud Run, WIF | [読む](./projects/iac-e2e-cli.md) |
+
+### その他のプロジェクト（データ整合性・ローカル完結・マルチエージェント）
+
+| プロジェクト | 期間 | 一言でいうと | 主な技術 | 詳細 |
+|---|---|---|---|---|
 | **cite-vault** | 2026/12〜 | 作業エージェントの隣で複数リポ＋社外メモを横断調査し、AI を一段挟んで出典付きで返すマルチテナント対応ナレッジ基盤 | TypeScript, Next.js, Hono, Drizzle, PostgreSQL (RLS), Cloud Run, MCP | [読む](./projects/cite-vault.md) |
 | **ミーティングコパイロット** | 2026/12〜<br>（開発中） | 録音・文字起こしが PC 内で完結し、承認した内容だけ AI に送る議事録アプリ | Tauri v2, Rust, React, Whisper, Ollama | [読む](./projects/meeting-copilot.md) |
 | **思考ボード** | 2026/10〜 | 人と複数の AI エージェントが衝突せずに同じボードを編集できるローカル思考整理ツール | TypeScript, React, Express, SQLite, MCP, Zod | [読む](./projects/thinking-board.md) |
@@ -71,9 +79,18 @@ AI に実装や調査を手伝ってもらいつつ、「気をつけて使う�
 
 ---
 
-## 学習方針・今後の計画（トップダウン方式）
+## 学習方針・マルチクラウドへの応用（トップダウン方式）
 
-個人開発でクラウド運用や検証の仕組みに手を動かしながら、体系的な基礎知識を **トップダウン方式（クラウド → ネットワーク・OS）** で固めています。
+個人開発では GCP・Cloudflare を中心に構築していますが、**特定のクラウドに依存しない設計原則（鍵レス認証・最小権限・コスト多層防御・Terraform による IaC）** を重視しています。
+
+| 設計パターン | 本ポートフォリオでの実装（GCP / Cloudflare） | AWS での対応構成 |
+|---|---|---|
+| **鍵を持たない CI/CD 認証** | Workload Identity Federation (WIF) | GitHub OIDC + IAM Role |
+| **予算超過時の自動停止** | Billing Budget → Pub/Sub → Eventarc | AWS Budgets → SNS → Lambda |
+| **コンテナのサーバレス運用** | Cloud Run + 最小権限 SA | ECS Fargate / App Runner + IAM Role |
+| **構成のコード化** | Terraform | Terraform |
+
+現在は実践と並行して、体系的な基礎知識を **トップダウン方式（クラウド → ネットワーク・OS）** で固めています。
 
 1. **現在**: AWS Solutions Architect - Associate（AWS SAA）取得に向けて学習中
 2. **今後**: CCNA・LPIC 等へ進み、ネットワーク・Linux / OS の下位層まで知識を深掘り予定
