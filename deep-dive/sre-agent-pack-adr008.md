@@ -28,7 +28,7 @@
 1. **発行**: 対象・版・設定世代を含む正規化 JSON の SHA-256 を Discord ボタンの `custom_id` に束縛。
 2. **消費（`decide`）**: 対象ごとの Durable Object（SQLite `transactionSync`）で直列実行し、1 回限りの消費を保証。
 3. **起動直前（`beginDispatch`）**: 失効・設定変更・利用者削除があれば未送信ジョブを取り消し。
-4. **権限行使直前の逆照会（`POST /v1/approvals/verify`）**: GitHub Actions ワークフローが権限を使う直前に Bot へ HMAC-SHA256 署名付きで逆照会し、`200 {"verified":true}` 以外はすべて中止。
+4. **権限行使直前の逆照会**: GitHub Actions ワークフローが権限を使う直前に Bot の逆照会 API へ HMAC-SHA256 署名付きで問い合わせ、検証成功（`verified: true`）の応答以外はすべて中止。
 
 ### 応答消失・異常時の状態判定（`unknown` 保留）
 | 観測結果 | 記録される状態 | 扱い |

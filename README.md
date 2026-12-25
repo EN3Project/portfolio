@@ -56,7 +56,7 @@ AI に実装や調査を手伝ってもらいつつ、「気をつけて使う�
 | **sre-agent-pack** | 2026/12〜<br>（段階開発中） | 押し間違いや偽通知でも誤動作しない、Discord 1タップ承認の緊急止血基盤 | TypeScript, Hono, Cloudflare Workers, Durable Objects, WIF | [読む](./projects/sre-agent-pack.md) |
 | **iac-e2e-cli** | 2026/12〜 | テスト環境の準備から後片付けまでを冪等にこなし、テストの弱化も防ぐ E2E CLI | TypeScript, Vitest, Playwright, Gherkin, Cloud Run, WIF | [読む](./projects/iac-e2e-cli.md) |
 | **cite-vault** | 2026/12〜 | 作業エージェントの隣で複数リポ＋社外メモを横断調査し、AI を一段挟んで出典付きで返すマルチテナント対応ナレッジ基盤 | TypeScript, Next.js, Hono, Drizzle, PostgreSQL (RLS), Cloud Run, MCP | [読む](./projects/cite-vault.md) |
-| **ミーティングコパイロット** | 2026/12〜<br>（開発中・デモあり） | 録音・文字起こしが PC 内で完結し、承認した内容だけ AI に送る議事録アプリ | Tauri v2, Rust, React, Whisper, Ollama | [読む](./projects/meeting-copilot.md) |
+| **ミーティングコパイロット** | 2026/12〜<br>（開発中） | 録音・文字起こしが PC 内で完結し、承認した内容だけ AI に送る議事録アプリ | Tauri v2, Rust, React, Whisper, Ollama | [読む](./projects/meeting-copilot.md) |
 | **思考ボード** | 2026/10〜 | 人と複数の AI エージェントが衝突せずに同じボードを編集できるローカル思考整理ツール | TypeScript, React, Express, SQLite, MCP, Zod | [読む](./projects/thinking-board.md) |
 
 ---
