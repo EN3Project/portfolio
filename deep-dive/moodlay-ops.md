@@ -71,7 +71,7 @@ flowchart LR
 ### AI API の選定比較
 | 選択肢 | 判定 | 理由 |
 |---|---|---|
-| **Vertex AI（東京 `asia-northeast1`）＋ Flash 系** | **採用** | 処理リージョンを東京に固定でき学習利用対象外。Cloud Run（東京）と同一 GCP プロジェクト内で鍵なし連携でき部品が増えない |
-| OpenAI / Claude API | 見送り | 処理リージョンを東京に寄せられず、データ国内完結の前提と衝突 |
-| Gemini API（AI Studio） | 見送り | リージョン固定やデータ扱いの規約面で Vertex AI より弱い |
+| **Vertex AI（Global 窓口）＋ Flash-Lite 系** | **採用** | Cloud Run（東京 `asia-northeast1`）と同一 GCP プロジェクト内で鍵なし連携でき、規約上モデルの学習利用対象外（プロンプト本文もログ非出力）。当初は東京窓口を検討したが、最新 Flash 系の従量課金（Standard PayGo）対応と費用対効果を優先して Global 窓口へ改訂 |
+| OpenAI / Claude API | 見送り | GCP 外のプロバイダとなり、鍵管理や運用部品が増える |
+| Gemini API（AI Studio） | 見送り | データの扱いや企業向け組み込みの規約面で Vertex AI より弱い |
 | 中継プロキシ系サービス | 見送り | 第三者を経由する構成になり、データの経路を説明しづらくなる |

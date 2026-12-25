@@ -19,8 +19,8 @@ flowchart LR
   end
 
   subgraph Prod["本番運用とコストの守り (Terraform管理)"]
-    Tag --> App["Cloud Run (prod)"]
-    App --> AI["Vertex AI (東京)"]
+    Tag --> App["Cloud Run (prod / 東京)"]
+    App --> AI["Vertex AI (Global / PayGo)"]
     Budget["予算上限\n(Spend Cap + Billing Budget)"] -->|"超えたらAIのAPIだけ自動停止"| AI
     Kill["緊急停止\n(Discord承認 → Secret Manager)"] -->|"再デプロイなしでAIだけ停止"| AI
   end
@@ -60,4 +60,4 @@ AI の従量課金は想定外に膨らむリスクがありますが、課金�
 ---
 
 > **さらに詳しく見る（Deep Dive）**  
-> 最小権限 IAM の権限表、dev での実検証・訓練シナリオ一覧、OneFlow の契機別チェック表、Vertex AI（東京）を選んだ比較表は [deep-dive/moodlay-ops.md](../deep-dive/moodlay-ops.md) にまとめています。
+> 最小権限 IAM の権限表、dev での実検証・訓練シナリオ一覧、OneFlow の契機別チェック表、Vertex AI（Global PayGo への改訂含む）の選定比較表は [deep-dive/moodlay-ops.md](../deep-dive/moodlay-ops.md) にまとめています。
