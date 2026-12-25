@@ -61,4 +61,4 @@ Node 24 の `fetch` は途中で切れた gzip 応答を例外にせず短い本
 ---
 
 > **さらに詳しく見る（Deep Dive）**  
-> Drizzle / Neon 選定比較表、ADR-0005 の自己修復条件・却下した代替案・実測コスト・保証しない範囲、Runbook のチェック項目は [deep-dive/cite-vault-integrity.md](../deep-dive/cite-vault-integrity.md) にまとめています。
+> Drizzle / Neon 選定比較表、ADR-0005 の自己修復条件・却下した代替案・実測コスト・保証しない範囲、Runbook のチェック項目、4 重のハルシネーション対策と 4 リポ実機検証結果は [deep-dive/cite-vault-integrity.md](../deep-dive/cite-vault-integrity.md) にまとめています。
