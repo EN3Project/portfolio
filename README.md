@@ -40,7 +40,7 @@ AI に実装や調査を手伝ってもらいつつ、「気をつけて使う�
 
 ### 3. 運用・保守まで最初から設計する力
 「作って動かす」だけでなく、壊れたときの復旧・コスト暴走の防止・データの保全まで最初に組み込みます。
-- 予算超過時の自動停止、デプロイ不要の緊急停止、鍵を持たないクラウド認証、手順書と訓練（[Moodlay](./projects/moodlay.md) / [sre-agent-pack](./projects/sre-agent-pack.md)）
+- 予算超過時の自動停止、デプロイ不要の緊急停止、OneFlow ベースのリリースフローと鍵を持たない認証、手順書と訓練（[Moodlay](./projects/moodlay.md) / [sre-agent-pack](./projects/sre-agent-pack.md)）
 - わざと障害を起こして「文字起こしが落ちても録音が止まらない」ことを実測検証（[ミーティングコパイロット](./projects/meeting-copilot.md)）
 - 稼働中バックアップと復元リハーサル、データ破損を自動検出して直す仕組み（[思考ボード](./projects/thinking-board.md) / [cite-vault](./projects/cite-vault.md)）
 
@@ -52,7 +52,7 @@ AI に実装や調査を手伝ってもらいつつ、「気をつけて使う�
 
 | プロジェクト | 期間 | 一言でいうと | 主な技術 | 詳細 |
 |---|---|---|---|---|
-| **Moodlay** | 2026/11〜<br>（12/31公開予定） | 個人運用でもコスト暴走・誤デプロイしない配信者向け Web アプリの運用基盤 | TypeScript, Cloud Run, Terraform, Vertex AI, WIF | [読む](./projects/moodlay.md) |
+| **Moodlay** | 2026/11〜<br>（12/31公開予定） | OneFlow リリース運用とコスト暴走・緊急停止まで備えた配信者向け Web アプリの運用基盤 | TypeScript, Cloud Run, Terraform, Vertex AI, OneFlow, WIF | [読む](./projects/moodlay.md) |
 | **sre-agent-pack** | 2026/12〜<br>（段階開発中） | 押し間違いや偽通知でも誤動作しない、Discord 1タップ承認の緊急止血基盤 | TypeScript, Hono, Cloudflare Workers, Durable Objects, WIF | [読む](./projects/sre-agent-pack.md) |
 | **iac-e2e-cli** | 2026/12〜 | テスト環境の準備から後片付けまでを冪等にこなし、テストの弱化も防ぐ E2E CLI | TypeScript, Vitest, Playwright, Gherkin, Cloud Run, WIF | [読む](./projects/iac-e2e-cli.md) |
 | **cite-vault** | 2026/12〜 | 作業エージェントの隣で複数リポ＋社外メモを横断調査し、AI を一段挟んで出典付きで返すマルチテナント対応ナレッジ基盤 | TypeScript, Next.js, Hono, Drizzle, PostgreSQL (RLS), Cloud Run, MCP | [読む](./projects/cite-vault.md) |
