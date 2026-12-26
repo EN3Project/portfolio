@@ -17,13 +17,16 @@
 
 ---
 
-## 2. 外部通信の Fail-Closed 境界（3 重の守り）
+## 2. 外部通信の Fail-Closed 境界（単一ゲート × CI 強制）
 
-1. **不変スナップショット（`EgressSnapshot`）**: 送信本文・宛先・モデル・サニタイザー版を SHA256 で束縛し、送信時の DB 再読込を禁止。
-2. **ネイティブ承認境界**: 承認状態は Rust 内のみで保持し、OS ネイティブダイアログ（NSAlert）クリック時のみ 1 回限り原子的に消費。WebView 侵害（XSS）でも承認偽装不可。シークレット入力も WebView を通さない。
+初期設計（RFC v0.2）では送信ごとのネイティブダイアログ（NSAlert）承認を定義していましたが、日常利用での確認疲れ（UX）を踏まえ、実装では「明示ボタン押下時のみ送信（録音停止だけでは呼ばれない）」へ調整したうえで、単一ゲート側での多層防御を徹底しています。
+
+1. **送信直前の自動マスク＋最終シークレットスキャン**: 全アイテムをサニタイズし、シリアライズ後の最終本文に対して保存中の API キー一致を含む再スキャンを実施（ヒット時は `blocked:final_scan` で即遮断）。送信先・モデル・本文の SHA-256 を算出し、1 回送信のみ（リトライなし）で送信直後にキーを破棄。
+2. **削除との排他・Fail-Closed 監査ログ**: ノート削除と同一ロックで送信直前の生存確認を行い、削除が先なら送信ゼロ。通信開始前に `egress_log` へ `attempt` を記録。
 3. **単一 crate 集約＋CI 強制**:
    - `cargo-deny`（`bans.wrappers`）で HTTP/TLS 通信系 crate の利用元を `mc-egress` のみ（資格情報系は `mc-secrets` のみ）に固定。
    - `clippy`（`disallowed-types`）で `mc-egress` 外からの `std::net` 利用を禁止し、CI で全ウィンドウ `app.emit()` も禁止。
+   - WebView は `withGlobalTauri: false`・`freezePrototype: true`・厳格な CSP・Rust 側 navigation/download 拒否で多層防御。
 
 ---
 

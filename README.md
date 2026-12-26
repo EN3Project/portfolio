@@ -34,7 +34,7 @@ flowchart LR
 
 ### 2. AI と人の役割を切り分け、仕組みで安全に使う
 AI に実装や調査を手伝ってもらいつつ、「気をつけて使う」ではなく **間違えようとしても仕組み側が止める設計** を意識しています。
-- 外部へデータを送る前に必ず人の承認を挟み、承認なしの通信を CI の自動チェックで禁止（[ミーティングコパイロット](./projects/meeting-copilot.md)）
+- 外部へデータを送る経路を 1 箇所に集約し、明示操作まで通信ゼロ・最終シークレットスキャン・CI での迂回禁止を強制（[ミーティングコパイロット](./projects/meeting-copilot.md)）
 - 本番の緊急停止やリリース承認、コスト上限は AI 自身が書き換えられない位置に分離（[Moodlay](./projects/moodlay.md) / [sre-agent-pack](./projects/sre-agent-pack.md)）
 - テストをこっそり弱める変更を自動で検出し、理由のない変更を CI で止める（[iac-e2e-cli](./projects/iac-e2e-cli.md)）
 
