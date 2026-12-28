@@ -55,7 +55,7 @@ AI に実装や調査を手伝ってもらいつつ、「気をつけて使う�
 
 | プロジェクト | 期間 | 一言でいうと | 主な技術 | 詳細 |
 |---|---|---|---|---|
-| **★ Moodlay** | 2026/11〜<br>（12/31公開予定） | OneFlow リリース運用とコスト暴走・緊急停止まで備えた配信者向け Web アプリの運用基盤 | TypeScript, Cloud Run, Terraform, Vertex AI, OneFlow, WIF | [読む](./projects/moodlay.md) |
+| **★ Moodlay** | 2026/11〜<br>（12/31公開予定） | OneFlow リリース運用とコスト暴走・緊急停止まで備えた配信者向け Web アプリの運用基盤 | TypeScript, Cloud Run, Terraform, Vertex AI, OneFlow, WIF | [読む（デモ動画）](./projects/moodlay.md) |
 | **★ sre-agent-pack** | 2026/12〜<br>（段階開発中） | 押し間違いや偽通知でも誤動作しない、Discord 1タップ承認の緊急止血基盤 | TypeScript, Hono, Cloudflare Workers, Durable Objects, WIF | [読む](./projects/sre-agent-pack.md) |
 | **★ iac-e2e-cli** | 2026/12〜 | テスト環境の準備から後片付けまでを冪等にこなし、テストの弱化も防ぐ E2E CLI | TypeScript, Vitest, Playwright, Gherkin, Cloud Run, WIF | [読む](./projects/iac-e2e-cli.md) |
 | **★ ミーティングコパイロット** | 2026/12〜<br>（開発中） | 設計・レビュー主導の AI 駆動開発で作り、実測と障害注入で固めたローカル完結の議事録アプリ | Tauri v2, Rust, React, Whisper, Ollama | [読む（デモ動画）](./projects/meeting-copilot.md) |
