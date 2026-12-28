@@ -6,25 +6,23 @@
 
 <br />
 
-Cloud / SRE を目指し、個人プロダクトを実戦の場として **「作れる」だけでなく「壊れても戻せる・暴走しない」まで設計・検証** しています。
-
-> 気になる深さに合わせて読める **3 階層構成** です（公開前プロダクト保護のため、ソースコードや実環境識別子は非掲載です）。  
-> **① トップ（このページ）** 強みと全体像（1 分） ／ **② `projects/`** 設計判断・構成図・30 秒デモ ／ **③ `deep-dive/`** 実測データ・障害注入・ADR 抜粋
+Cloud / SRE を目指し、個人プロダクトを実戦の場として設計と検証を積み上げています。  
+気になる深さに合わせて読める **3 階層構成**（トップ → `projects/` 設計解説 → `deep-dive/` 実測・ADR）です。<sub>※公開前プロダクト保護のため、ソースコードや実環境識別子は非掲載です。</sub>
 
 ---
 
-## どんなエンジニアを目指しているか（強みとスタンス）
+## 設計・開発のスタンス
 
 「技術が好きで自作して試すこと」と「本番で無理のない最小構成に落とすこと」の両方を大切にしています。
 
 1. **運用・コスト・復旧まで最初の設計に入れる**  
-   機能実装と同時に、コスト上限・緊急停止・稼働中バックアップと復元リハーサルまで組み込み、公開後も破綻しない状態を目指します（[Moodlay](./projects/moodlay.md) / [思考ボード](./projects/thinking-board.md)）。
+   機能と同時にコスト上限・緊急停止・稼働中バックアップと復元リハーサルまで組み込み、公開後も破綻しない状態を目指します（[Moodlay](./projects/moodlay.md) / [思考ボード](./projects/thinking-board.md)）。
 2. **実測とリスクから「作らないもの」を先に決める**  
-   端末実測（8GB Mac での遅延計測）や敵対的設計レビュー（計 32 件）に基づき、過剰設計を避けてトレードオフと再検討条件を言葉にします（[ミーティングコパイロット](./projects/meeting-copilot.md) / [思考ボード](./projects/thinking-board.md)）。
+   端末実測や敵対的設計レビューに基づき、過剰設計を避けてトレードオフと再検討条件を言語化します（[ミーティングコパイロット](./projects/meeting-copilot.md) / [思考ボード](./projects/thinking-board.md)）。
 3. **人の「気をつける」に頼らず、仕組みで安全境界を守る**  
-   テスト弱化の機械検出・外部通信の単一モジュール固定と CI 強制・DB 層の `FORCE RLS`・単回消費ガードなど、うっかりが事故にならない構造を先に作ります（[iac-e2e-cli](./projects/iac-e2e-cli.md) / [cite-vault](./projects/cite-vault.md) / [sre-agent-pack](./projects/sre-agent-pack.md)）。
-4. **AI に丸投げせず、設計と検証基準を自分で握って完走する**  
-   設計 RFC・敵対的レビュー・検証基準（6 種障害注入、`kill -9` 90 回、棄権トラップ評価、dev 訓練シナリオ）を自分で定義し、AI エージェントを品質ごとレバレッジする進め方を実践しています。
+   テスト弱化の機械検出・通信経路の CI 強制・DB 層の `FORCE RLS`・単回消費ガードなど、うっかりが事故にならない構造を先に作ります（[iac-e2e-cli](./projects/iac-e2e-cli.md) / [cite-vault](./projects/cite-vault.md) / [sre-agent-pack](./projects/sre-agent-pack.md)）。
+4. **AI に叩き台を出させ、レビューと検証でブラッシュアップする**  
+   AI エージェントに複数の設計案や実装の叩き台を作らせたうえで、敵対的レビューや実測・障害注入を通じて削り込み、納得できる状態まで仕上げています。
 
 ---
 
@@ -32,7 +30,7 @@ Cloud / SRE を目指し、個人プロダクトを実戦の場として **「�
 
 https://github.com/user-attachments/assets/76ca9e72-497c-4034-9b07-0d92cdc142cc
 
-> 全体像・実アプリのハイライト・設計の 3 つの軸・今後の方向性を 35 秒にまとめています（音声あり／無音でも字幕だけで完結）。
+> 全体像・実アプリのハイライト・設計の軸・今後の方向性を 35 秒にまとめています（音声あり／無音でも字幕だけで完結）。
 
 <details>
 <summary><strong>個別プロダクトの 30 秒デモを観る</strong>（Moodlay / ミーティングコパイロット）</summary>
@@ -40,22 +38,20 @@ https://github.com/user-attachments/assets/76ca9e72-497c-4034-9b07-0d92cdc142cc
 #### Moodlay（30 秒）
 https://github.com/user-attachments/assets/2f2b1759-0e39-4f07-891c-b473a6c48853
 
-> 4 世界観のライブ見本・AI 3 案同時提案・実機プレビュー調整・OBS 出力から、コスト防御と緊急停止の全体像まで。  
-> → [設計解説（projects/moodlay.md）](./projects/moodlay.md) ／ [技術詳細（deep-dive/moodlay-ops.md）](./deep-dive/moodlay-ops.md)
+> ライブ見本・AI 3 案提案・実機プレビュー調整・OBS 出力から、コスト防御と緊急停止の全体像まで。→ [設計](./projects/moodlay.md) ／ [詳細](./deep-dive/moodlay-ops.md)
 
 #### ミーティングコパイロット（30 秒）
 https://github.com/user-attachments/assets/c5c2f792-3440-43f4-9a68-c8978d10273b
 
-> PC 内完結の録音・文字起こし・話者推定リネームから、明示操作時のみ外部 AI へ送る要約／チャット、LLM 4 択設定まで。  
-> → [設計解説（projects/meeting-copilot.md）](./projects/meeting-copilot.md) ／ [実測・障害注入（deep-dive/meeting-copilot-benchmarks.md）](./deep-dive/meeting-copilot-benchmarks.md)
+> PC 内完結の録音・文字起こし・話者分離から、明示操作時のみ外部 AI へ送る要約／チャット、LLM 4 択設定まで。→ [設計](./projects/meeting-copilot.md) ／ [詳細](./deep-dive/meeting-copilot-benchmarks.md)
 
 </details>
 
 ---
 
-## 全体像：本番アプリを、自作の品質ゲートと別クラウド止血基盤で守る
+## 全体像：自分の本番アプリを、自作の品質ゲートと止血基盤で守る
 
-単発のアプリではなく、**「出す前にテスト弱化を止め、本番で異常が起きても AI だけ止めて Web 本体は生き続ける」** 運用フローを個人プロジェクト間でつないでいます。
+単発のアプリではなく、**「出す前にテスト弱化を止め、本番で異常が起きても AI だけ止めて Web 本体は生き続ける」** 運用フローをプロジェクト間でつないでいます。
 
 ```mermaid
 flowchart LR
@@ -67,37 +63,33 @@ flowchart LR
   Human -->|"確認後にAIだけ停止"| Prod
 ```
 
-- **出す前に止める（`iac-e2e-cli`）** — 仕様から生成した中間データの差分でテスト弱化を機械検出し、合格版だけを人のタグ承認で本番へ昇格。
-- **課金暴走を止める（`Moodlay`）** — アプリ上限・Spend Cap・Billing Budget の 3 層で守り、異常時は Vertex AI だけを停止（手動調整や OBS 出力は継続）。
-- **別クラウドから止血する（`sre-agent-pack`）** — 本番障害に巻き込まれない Cloudflare Workers から自由文なしの Discord 承認カードを送り、押し間違いや偽通知を防ぎながら 1 タップで止血。
-
 ---
 
 ## プロジェクト
 
-まずは **主軸の 4 つ** からご覧いただくと、リリース基盤・止血・品質ゲート・実測検証の全体像がつかみやすいです。
+まずは **主軸の 4 つ** からご覧いただくと全体像がつかみやすいです。
 
-### 主軸プロジェクト（本番運用・止血基盤・品質ゲート・実測検証）
+### 主軸（本番運用・止血基盤・品質ゲート・実測検証）
 
-| プロジェクト | 何を作り、どう守ったか | 主な技術 | 読む |
+| プロジェクト | 概要と守りの要点 | 主な技術 | 読む |
 |---|---|---|---|
-| **Moodlay**<br><sub>2026/11〜（12/31 公開予定）</sub> | 配信者向け CSS 生成 Web アプリ。OneFlow・鍵レス認証（WIF）・3 層コスト防御・60 秒フェイルクローズの緊急停止まで一貫設計 | TypeScript, Hono, React, Cloud Run, Terraform, Vertex AI, WIF | [設計（動画）](./projects/moodlay.md)<br>[詳細](./deep-dive/moodlay-ops.md) |
-| **sre-agent-pack**<br><sub>2026/12〜（段階開発中）</sub> | 別クラウド分離の Discord 1 タップ緊急止血基盤。自由文排除・単回消費・逆照会・`unknown` 保留で押し間違いや偽通知を構造防御 | TypeScript, Hono, Cloudflare Workers, Durable Objects, WIF | [設計](./projects/sre-agent-pack.md)<br>[ADR-008](./deep-dive/sre-agent-pack-adr008.md) |
-| **iac-e2e-cli**<br><sub>2026/12〜</sub> | 宣言的・冪等な E2E 品質ゲート CLI。IR 差分でテスト弱化を機械検出し、state 先書き＋独立終了コードで後片付け漏れを防ぐ | TypeScript, Vitest, Playwright, Gherkin, Cloud Run, WIF | [設計](./projects/iac-e2e-cli.md)<br>[詳細](./deep-dive/iac-e2e-cli-design.md) |
-| **ミーティングコパイロット**<br><sub>2026/12〜（開発中）</sub> | 録音・文字起こし・話者分離が PC 内完結の議事録アプリ。単一送信ゲート・8GB Mac 実測・6 種障害注入・`kill -9` 90 回で検証 | Tauri v2, Rust, React, Whisper, Ollama | [設計（動画）](./projects/meeting-copilot.md)<br>[実測](./deep-dive/meeting-copilot-benchmarks.md) |
+| **Moodlay**<br><sub>2026/11〜（12/31 公開予定）</sub> | 配信者向け CSS 生成 Web アプリ。OneFlow・鍵レス認証・3 層コスト防御・60 秒フェイルクローズ停止まで設計 | TypeScript, Hono, React, Cloud Run, Terraform, Vertex AI, WIF | [設計](./projects/moodlay.md)<br>[詳細](./deep-dive/moodlay-ops.md) |
+| **sre-agent-pack**<br><sub>2026/12〜（段階開発中）</sub> | 別クラウド分離の Discord 1 タップ緊急止血基盤。自由文排除・単回消費・逆照会・`unknown` 保留で誤動作を防ぐ | TypeScript, Hono, Cloudflare Workers, Durable Objects, WIF | [設計](./projects/sre-agent-pack.md)<br>[詳細](./deep-dive/sre-agent-pack-adr008.md) |
+| **iac-e2e-cli**<br><sub>2026/12〜</sub> | 宣言的・冪等な E2E 品質ゲート CLI。IR 差分でテスト弱化を検出し、state 先書きで後片付け漏れを防ぐ | TypeScript, Vitest, Playwright, Gherkin, Cloud Run, WIF | [設計](./projects/iac-e2e-cli.md)<br>[詳細](./deep-dive/iac-e2e-cli-design.md) |
+| **ミーティングコパイロット**<br><sub>2026/12〜（開発中）</sub> | PC 内完結の議事録アプリ。単一送信ゲート・8GB Mac 実測・6 種障害注入・`kill -9` 90 回で安全性を検証 | Tauri v2, Rust, React, Whisper, Ollama | [設計](./projects/meeting-copilot.md)<br>[詳細](./deep-dive/meeting-copilot-benchmarks.md) |
 
-### その他のプロジェクト（データ整合性・マルチエージェント協調）
+### その他（データ整合性・マルチエージェント協調）
 
-| プロジェクト | 何を作り、どう守ったか | 主な技術 | 読む |
+| プロジェクト | 概要と守りの要点 | 主な技術 | 読む |
 |---|---|---|---|
-| **cite-vault**<br><sub>2026/12〜</sub> | 複数リポとメモを横断し出典付きで返す Read-Only 調査基盤。全テーブル `FORCE RLS`・4 重ハルシネーション対策・Git blob SHA 照合による自己修復 | TypeScript, Next.js, Hono, Drizzle, PostgreSQL (RLS), Cloud Run, MCP | [設計](./projects/cite-vault.md)<br>[詳細](./deep-dive/cite-vault-integrity.md) |
-| **思考ボード**<br><sub>2026/10〜</sub> | 人と複数 AI エージェントが衝突せず協調編集できるローカル整理ツール。期限付きロック（`work_claims`）・稼働中バックアップ・復元リハーサルまで整備 | TypeScript, React, Express, SQLite, MCP, Zod | [設計](./projects/thinking-board.md)<br>[詳細](./deep-dive/thinking-board-ops.md) |
+| **cite-vault**<br><sub>2026/12〜</sub> | 複数リポとメモを横断する出典付き Read-Only 調査基盤。`FORCE RLS`・4 重ハルシネーション対策・SHA 照合の自己修復 | TypeScript, Next.js, Hono, Drizzle, PostgreSQL (RLS), Cloud Run, MCP | [設計](./projects/cite-vault.md)<br>[詳細](./deep-dive/cite-vault-integrity.md) |
+| **思考ボード**<br><sub>2026/10〜</sub> | 人と複数 AI エージェントの協調ボード。期限付きロック（`work_claims`）・稼働中バックアップ・復元リハーサルを整備 | TypeScript, React, Express, SQLite, MCP, Zod | [設計](./projects/thinking-board.md)<br>[詳細](./deep-dive/thinking-board-ops.md) |
 
 ---
 
-## 特定のクラウドに閉じない設計パターンと学習方針
+## クラウド非依存の設計パターンと学習方針
 
-GCP・Cloudflare を中心に実装していますが、**鍵レス認証・最小権限・コスト多層防御・IaC** といったクラウド非依存の設計原則を重視しています。
+GCP・Cloudflare を中心に実装していますが、**鍵レス認証・最小権限・コスト多層防御・IaC** といった特定のクラウドに閉じない原則を重視しています。
 
 | 設計パターン | 本ポートフォリオでの実装（GCP / Cloudflare） | AWS での対応構成 |
 |---|---|---|
