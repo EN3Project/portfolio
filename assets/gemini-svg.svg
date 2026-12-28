@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="12" fill="#0d1117" />
+  <rect width="1200" height="320" rx="12" fill="url(#grid)" />
+  <rect x="0.5" y="0.5" width="1199" height="319" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.1" />
+
+  <text x="64" y="72" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="13" letter-spacing="3">ENGINEERING PORTFOLIO  /  CLOUD &amp; SRE</text>
+
+  <text x="64" y="156" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="48" font-weight="600" letter-spacing="-1">Build to Run. Design to Stop.</text>
+
+  <text x="64" y="206" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="18">AIアプリを「作って終わり」にしない。1人運用で破綻しないリリース基盤・コスト防御・緊急止血の設計記録。</text>
+
+  <line x1="64" y1="248" x2="1136" y2="248" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
+
+  <text x="64" y="282" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">01 Release Gate</text>
+  <text x="230" y="282" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">02 Cost Guardrails</text>
+  <text x="420" y="282" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">03 Kill-Switch Ops</text>
+  <text x="610" y="282" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">04 Fault Injection</text>
+  <text x="1136" y="282" text-anchor="end" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">GCP · Cloudflare · AWS</text>
+</svg>
