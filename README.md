@@ -11,22 +11,21 @@ SRE・クラウドエンジニアを目指し、個人プロダクト同士を�
 
 ---
 
-## まず 30 秒で見る（実アプリ・デモ動画）
+## まず 35 秒で見る（ポートフォリオ概要）
 
-クリックで展開し、この場で再生できます（音声あり）。
+https://github.com/user-attachments/assets/76ca9e72-497c-4034-9b07-0d92cdc142cc
+
+> 全体像・実アプリのハイライト・設計の 3 つの軸・今後の方向性を 35 秒にまとめています（音声あり／無音でも字幕だけで完結）。
 
 <details>
-<summary><strong>🎬 Moodlay（30 秒）</strong> — 配信者向け Web アプリ × 本番運用・コスト防御</summary>
+<summary><strong>🎬 個別プロダクトの 30 秒デモも見る</strong>（Moodlay / ミーティングコパイロット）</summary>
 
+#### Moodlay（30 秒）
 https://github.com/user-attachments/assets/2f2b1759-0e39-4f07-891c-b473a6c48853
 
 > ライブ見本・AI 提案・実機プレビュー調整・OBS 出力から、コスト防御と緊急停止の全体像まで。→ [設計解説を読む](./projects/moodlay.md)
 
-</details>
-
-<details>
-<summary><strong>🎬 ミーティングコパイロット（30 秒）</strong> — ローカル完結の議事録アプリ × 安全境界・実測検証</summary>
-
+#### ミーティングコパイロット（30 秒）
 https://github.com/user-attachments/assets/c5c2f792-3440-43f4-9a68-c8978d10273b
 
 > PC 内完結の録音・文字起こし・話者分離から、明示操作時のみ外部 AI へ送る要約／チャットまで。→ [設計解説を読む](./projects/meeting-copilot.md)
