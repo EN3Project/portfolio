@@ -1,11 +1,30 @@
-# Engineering Portfolio — Cloud / SRE
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+  <img alt="Engineering Portfolio — Cloud / SRE: Build to Run. Design to Stop." src="./assets/hero-light.svg" width="100%" />
+</picture>
 
-作って終わりにしない。  
-AI 機能を持つアプリの開発から、テストの品質ゲート、課金暴走の防御、スマホ 1 タップの緊急止血まで。  
-**1 人でも安心して回し続けられる仕組み**を、個人プロダクト同士をつなぎながら設計・検証しています。
+<br />
+
+Cloud / SRE を目指し、個人プロダクトを実戦の場として **「作れる」だけでなく「壊れても戻せる・暴走しない」まで設計・検証** しています。
 
 > 気になる深さに合わせて読める **3 階層構成** です（公開前プロダクト保護のため、ソースコードや実環境識別子は非掲載です）。  
-> **① トップ（このページ）** 全体像と目次（1 分） ／ **② `projects/`** 設計判断・構成図・30 秒デモ ／ **③ `deep-dive/`** 実測データ・障害注入・ADR 抜粋
+> **① トップ（このページ）** 強みと全体像（1 分） ／ **② `projects/`** 設計判断・構成図・30 秒デモ ／ **③ `deep-dive/`** 実測データ・障害注入・ADR 抜粋
+
+---
+
+## どんなエンジニアを目指しているか（強みとスタンス）
+
+「技術が好きで自作して試すこと」と「本番で無理のない最小構成に落とすこと」の両方を大切にしています。
+
+1. **運用・コスト・復旧まで最初の設計に入れる**  
+   機能実装と同時に、コスト上限・緊急停止・稼働中バックアップと復元リハーサルまで組み込み、公開後も破綻しない状態を目指します（[Moodlay](./projects/moodlay.md) / [思考ボード](./projects/thinking-board.md)）。
+2. **実測とリスクから「作らないもの」を先に決める**  
+   端末実測（8GB Mac での遅延計測）や敵対的設計レビュー（計 32 件）に基づき、過剰設計を避けてトレードオフと再検討条件を言葉にします（[ミーティングコパイロット](./projects/meeting-copilot.md) / [思考ボード](./projects/thinking-board.md)）。
+3. **人の「気をつける」に頼らず、仕組みで安全境界を守る**  
+   テスト弱化の機械検出・外部通信の単一モジュール固定と CI 強制・DB 層の `FORCE RLS`・単回消費ガードなど、うっかりが事故にならない構造を先に作ります（[iac-e2e-cli](./projects/iac-e2e-cli.md) / [cite-vault](./projects/cite-vault.md) / [sre-agent-pack](./projects/sre-agent-pack.md)）。
+4. **AI に丸投げせず、設計と検証基準を自分で握って完走する**  
+   設計 RFC・敵対的レビュー・検証基準（6 種障害注入、`kill -9` 90 回、棄権トラップ評価、dev 訓練シナリオ）を自分で定義し、AI エージェントを品質ごとレバレッジする進め方を実践しています。
 
 ---
 
@@ -73,17 +92,6 @@ flowchart LR
 |---|---|---|---|
 | **cite-vault**<br><sub>2026/12〜</sub> | 複数リポとメモを横断し出典付きで返す Read-Only 調査基盤。全テーブル `FORCE RLS`・4 重ハルシネーション対策・Git blob SHA 照合による自己修復 | TypeScript, Next.js, Hono, Drizzle, PostgreSQL (RLS), Cloud Run, MCP | [設計](./projects/cite-vault.md)<br>[詳細](./deep-dive/cite-vault-integrity.md) |
 | **思考ボード**<br><sub>2026/10〜</sub> | 人と複数 AI エージェントが衝突せず協調編集できるローカル整理ツール。期限付きロック（`work_claims`）・稼働中バックアップ・復元リハーサルまで整備 | TypeScript, React, Express, SQLite, MCP, Zod | [設計](./projects/thinking-board.md)<br>[詳細](./deep-dive/thinking-board-ops.md) |
-
----
-
-## 設計・検証で大切にしている 3 つのこと
-
-1. **推測せず、実測と前提から「作らないもの」まで決める**  
-   端末性能や運用リスクを確かめたうえで、軽量構成や責務の切り分けを選びます（[ミーティングコパイロット](./projects/meeting-copilot.md) / [Moodlay](./projects/moodlay.md)）。
-2. **人の注意力に頼らず、仕組みで安全境界を守る**  
-   外部送信・本番リリース・緊急停止・テスト改変など、事故につながる境界は CI や権限分離で機械的に止めます（[sre-agent-pack](./projects/sre-agent-pack.md) / [iac-e2e-cli](./projects/iac-e2e-cli.md)）。
-3. **障害・復旧・データ保全まで最初に組み込んで確かめる**  
-   障害注入・復元リハーサル・欠損の自動修復など、壊れたときの動きまで実機で検証します（[思考ボード](./projects/thinking-board.md) / [cite-vault](./projects/cite-vault.md)）。
 
 ---
 

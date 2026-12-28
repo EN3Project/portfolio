@@ -1,24 +1,118 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320" role="img" aria-label="Engineering Portfolio — Cloud / SRE: Build to Run. Design to Stop.">
   <defs>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1" />
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#f0f6fc" fill-opacity="0.12" />
     </pattern>
+
+    <radialGradient id="grid-fade" cx="78%" cy="46%" r="62%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="68%" stop-color="#ffffff" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+
+    <mask id="grid-mask">
+      <rect width="1000" height="320" fill="url(#grid-fade)" />
+    </mask>
+
+    <radialGradient id="ambient" cx="80%" cy="44%" r="44%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.13" />
+      <stop offset="55%" stop-color="#2dd4bf" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#0d1117" stop-opacity="0" />
+    </radialGradient>
+
+    <linearGradient id="headline-accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e6edf3" />
+      <stop offset="55%" stop-color="#a5d6ff" />
+      <stop offset="100%" stop-color="#79c0ff" />
+    </linearGradient>
+
+    <linearGradient id="card-surface" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#161b22" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#11161d" stop-opacity="0.92" />
+    </linearGradient>
+
+    <style>
+      .sans {
+        font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Segoe UI", Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      }
+      .pulse {
+        animation: pulse-op 3.2s ease-in-out infinite;
+      }
+      .signal {
+        animation: bus-travel 5.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      }
+      @keyframes pulse-op {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
+      }
+      @keyframes bus-travel {
+        0% { transform: translateY(0px); opacity: 0; }
+        12% { opacity: 1; }
+        88% { opacity: 1; }
+        100% { transform: translateY(132px); opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .signal { animation: none; }
+      }
+    </style>
   </defs>
-  <rect width="1200" height="320" rx="12" fill="#0d1117" />
-  <rect width="1200" height="320" rx="12" fill="url(#grid)" />
-  <rect x="0.5" y="0.5" width="1199" height="319" rx="12" fill="none" stroke="#ffffff" stroke-opacity="0.1" />
 
-  <text x="64" y="72" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="13" letter-spacing="3">ENGINEERING PORTFOLIO  /  CLOUD &amp; SRE</text>
+  <!-- Base Surface -->
+  <rect width="1000" height="320" rx="14" fill="#0d1117" />
+  <rect width="1000" height="320" rx="14" fill="url(#ambient)" />
+  <rect width="1000" height="320" rx="14" fill="url(#dot-grid)" mask="url(#grid-mask)" />
+  <rect x="0.5" y="0.5" width="999" height="319" rx="13.5" fill="none" stroke="#30363d" stroke-width="1" />
 
-  <text x="64" y="156" fill="#f0f6fc" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="48" font-weight="600" letter-spacing="-1">Build to Run. Design to Stop.</text>
+  <!-- Left Editorial Column -->
+  <circle cx="53" cy="52" r="3.5" fill="#3fb950" class="pulse" />
+  <text x="66" y="56" fill="#8b949e" class="mono" font-size="11.5" letter-spacing="2">ENGINEERING PORTFOLIO · CLOUD / SRE</text>
 
-  <text x="64" y="206" fill="#8b949e" font-family="-apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Helvetica, Arial, sans-serif" font-size="18">AIアプリを「作って終わり」にしない。1人運用で破綻しないリリース基盤・コスト防御・緊急止血の設計記録。</text>
+  <text x="48" y="124" fill="#f0f6fc" class="sans" font-size="46" font-weight="700" letter-spacing="-1.4">Build to Run.</text>
+  <text x="48" y="176" fill="url(#headline-accent)" class="sans" font-size="46" font-weight="700" letter-spacing="-1.4">Design to Stop.</text>
 
-  <line x1="64" y1="248" x2="1136" y2="248" stroke="#ffffff" stroke-opacity="0.1" stroke-width="1" />
+  <text x="41" y="220" fill="#9ca3af" class="sans" font-size="15.5" font-weight="500">「壊れても戻せる・暴走しない」まで設計し、実測で確かめる。</text>
 
-  <text x="64" y="282" fill="#58a6ff" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">01 Release Gate</text>
-  <text x="230" y="282" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">02 Cost Guardrails</text>
-  <text x="420" y="282" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">03 Kill-Switch Ops</text>
-  <text x="610" y="282" fill="#8b949e" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">04 Fault Injection</text>
-  <text x="1136" y="282" text-anchor="end" fill="#6e7681" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">GCP · Cloudflare · AWS</text>
+  <!-- Right Precision Defense Architecture Schematic -->
+  <g>
+    <!-- Vertical bus line & traveling pulse -->
+    <line x1="636" y1="74" x2="636" y2="206" stroke="#30363d" stroke-width="1.5" stroke-dasharray="3 3" />
+    <circle cx="636" cy="74" r="3" fill="#58a6ff" />
+    <circle cx="636" cy="140" r="3" fill="#3fb950" />
+    <circle cx="636" cy="206" r="3" fill="#58a6ff" />
+    <circle cx="636" cy="74" r="3.5" fill="#79c0ff" class="signal" />
+
+    <!-- Connector ticks -->
+    <line x1="639" y1="74" x2="652" y2="74" stroke="#30363d" stroke-width="1.2" />
+    <line x1="639" y1="140" x2="652" y2="140" stroke="#30363d" stroke-width="1.2" />
+    <line x1="639" y1="206" x2="652" y2="206" stroke="#30363d" stroke-width="1.2" />
+
+    <!-- Layer 01 -->
+    <rect x="652" y="48" width="300" height="52" rx="9" fill="url(#card-surface)" stroke="#30363d" stroke-width="1" />
+    <text x="668" y="70" fill="#58a6ff" class="mono" font-size="11" font-weight="600">01</text>
+    <text x="692" y="70" fill="#e6edf3" class="mono" font-size="11.5" font-weight="600" letter-spacing="0.4">PRE-FLIGHT &amp; E2E GATE</text>
+    <text x="692" y="88" fill="#8b949e" class="sans" font-size="11">IR 弱化検出 · WIF 鍵レス昇格</text>
+    <path d="M926 74 l4 4 l9 -9" fill="none" stroke="#3fb950" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Layer 02 -->
+    <rect x="652" y="114" width="300" height="52" rx="9" fill="url(#card-surface)" stroke="#388bfd" stroke-opacity="0.45" stroke-width="1" />
+    <text x="668" y="136" fill="#3fb950" class="mono" font-size="11" font-weight="600">02</text>
+    <text x="692" y="136" fill="#e6edf3" class="mono" font-size="11.5" font-weight="600" letter-spacing="0.4">RUNTIME &amp; COST GUARD</text>
+    <text x="692" y="154" fill="#8b949e" class="sans" font-size="11">3層コスト防御 · 最小権限 / FORCE RLS</text>
+    <circle cx="932" cy="140" r="4" fill="#3fb950" class="pulse" />
+
+    <!-- Layer 03 -->
+    <rect x="652" y="180" width="300" height="52" rx="9" fill="url(#card-surface)" stroke="#30363d" stroke-width="1" />
+    <text x="668" y="202" fill="#58a6ff" class="mono" font-size="11" font-weight="600">03</text>
+    <text x="692" y="202" fill="#e6edf3" class="mono" font-size="11.5" font-weight="600" letter-spacing="0.4">ISOLATED RECOVERY</text>
+    <text x="692" y="220" fill="#8b949e" class="sans" font-size="11">別クラウド止血 · 障害注入・復元検証</text>
+    <path d="M932 197 l7 3 v5 c0 4.5 -3 7.8 -7 9.5 c-4 -1.7 -7 -5 -7 -9.5 v-5 z" fill="none" stroke="#79c0ff" stroke-width="1.5" stroke-linejoin="round" />
+  </g>
+
+  <!-- Bottom Rule & Quiet Principles Strip -->
+  <line x1="48" y1="262" x2="952" y2="262" stroke="#21262d" stroke-width="1" />
+  <text x="48" y="292" fill="#8b949e" class="sans" font-size="12.5">実測から決める　·　作らないものを選ぶ　·　仕組みで境界を守る　·　壊して確かめる</text>
+  <text x="952" y="292" text-anchor="end" fill="#6e7681" class="mono" font-size="12">GCP · Cloudflare · AWS</text>
 </svg>
